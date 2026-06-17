@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from app.database import get_db
 from app.schemas.students import StudentCreate, StudentResponse
+from app.auth import get_current_user
 from app.crud.students import (
     get_student as crud_get_student,
     list_students as crud_list_students,
@@ -10,7 +11,7 @@ from app.crud.students import (
     delete_student as crud_delete_student,
 )
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(get_current_user)])
 
 
 @router.get("/students/{student_id}", response_model=StudentResponse)
