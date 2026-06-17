@@ -43,3 +43,4 @@ def delete_student(db: Session, student_id: int):
     db.delete(row)
     db.commit()
     return {"message": f"学生 {row.name} 已删除"}
+

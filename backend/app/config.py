@@ -1,1 +1,2 @@
 DATABASE_URL = "mysql+pymysql://root:123456@localhost:3306/student_db"
+SECRET_KEY = "vjjwiowfhisonODJCNOEAoaj"
